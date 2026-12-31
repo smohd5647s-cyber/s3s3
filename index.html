@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة رياضيات 2 - ثاني ثانوي - الفصل الأول</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f0f4f8; color: #1e293b; padding: 20px; line-height: 1.9; }
+  .container { max-width: 900px; margin: auto; }
+  h1 { text-align: center; color: #1e40af; margin-bottom: 8px; font-size: 1.6rem; }
+  .subtitle { text-align: center; color: #64748b; margin-bottom: 25px; font-size: .95rem; }
+  .chapter-card { background: #fff; border-radius: 14px; padding: 22px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); cursor: pointer; transition: .2s; border: 2px solid transparent; }
+  .chapter-card:hover { border-color: #3b82f6; transform: translateY(-2px); }
+  .chapter-card h2 { color: #1e40af; font-size: 1.2rem; margin-bottom: 6px; }
+  .chapter-card p { color: #64748b; font-size: .9rem; }
+  .lesson { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 12px; background: #f8fafc; }
+  .lesson-title { font-weight: 700; font-size: 1rem; color: #1e293b; }
+  .btns { display: flex; gap: 8px; }
+  button { cursor: pointer; border: none; border-radius: 8px; padding: 8px 14px; font-size: .9rem; font-weight: 600; transition: .2s; }
+  .btn-summary { background: #3b82f6; color: #fff; }
+  .btn-summary:hover { background: #2563eb; }
+  .btn-test { background: #10b981; color: #fff; }
+  .btn-test:hover { background: #059669; }
+  .btn-back { background: #64748b; color: #fff; margin-bottom: 15px; }
+  .btn-back:hover { background: #475569; }
+  .btn-show { background: #f59e0b; color: #fff; margin-top: 8px; }
+  .btn-show:hover { background: #d97706; }
+  .btn-retry { background: #ef4444; color: #fff; margin-top: 10px; }
+  .btn-retry:hover { background: #dc2626; }
+  .card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .summary-content { font-size: 1rem; }
+  .summary-content h3 { color: #1e40af; margin: 18px 0 8px; font-size: 1.08rem; border-right: 3px solid #3b82f6; padding-right: 8px; }
+  .summary-content ul { padding-right: 22px; margin-bottom: 10px; }
+  .summary-content li { margin-bottom: 7px; }
+  .summary-content .formula { background: #eff6ff; border-right: 3px solid #3b82f6; padding: 10px 12px; border-radius: 6px; margin: 10px 0; font-weight: 600; }
+  .summary-content .note { background: #fefce8; border-right: 3px solid #eab308; padding: 10px 12px; border-radius: 6px; margin: 10px 0; font-size: .95rem; }
+  .author { text-align: center; font-size: .85rem; color: #64748b; margin-top: 18px; font-weight: 600; }
+  .question { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .question p { font-weight: 600; margin-bottom: 10px; }
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .option { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; background: #fff; transition: .2s; }
+  .option:hover { background: #eff6ff; border-color: #3b82f6; }
+  .option.correct { background: #d1fae5; border-color: #10b981; font-weight: 700; }
+  .option.wrong { background: #fee2e2; border-color: #ef4444; }
+  .feedback { margin-top: 8px; font-weight: 700; font-size: .9rem; }
+  .feedback.correct { color: #059669; }
+  .feedback.wrong { color: #dc2626; }
+  .explanation { background: #fffbeb; border-right: 3px solid #f59e0b; padding: 10px 12px; border-radius: 6px; margin-top: 8px; font-size: .9rem; display: none; }
+  .progress { text-align: center; font-weight: 700; color: #1e40af; margin-bottom: 15px; }
+  .result { text-align: center; font-size: 1.2rem; font-weight: 700; color: #1e40af; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📚 مراجعة رياضيات 2</h1>
+  <p class="subtitle">الصف الثاني الثانوي - الفصل الدراسي الأول</p>
+  <div id="app"></div>
+</div>
+
+<script>
+const data = {
+  chapters: [
+    {
+      id: "c1",
+      title: "الباب الأول: الدوال والمتباينات",
+      desc: "مجموعات الأعداد، خصائصها، العلاقات والدوال، والمتباينات",
+      lessons: [
+        {
+          id: "l1",
+          title: "مجموعات الأعداد وخصائصها",
+          summary: `
+            <h3>1. مجموعات الأعداد</h3>
+            <ul>
+              <li><b>الطبيعية (N):</b> {1, 2, 3, ...}</li>
+              <li><b>الكلية (W):</b> {0, 1, 2, 3, ...}</li>
+              <li><b>الصحيحة (Z):</b> {... -3, -2, -1, 0, 1, 2, 3 ...}</li>
+              <li><b>النسبية (Q):</b> الأعداد التي تكتب على صورة a/b حيث b≠0</li>
+              <li><b>غير النسبية (I):</b> مثل √2, √3, π</li>
+              <li><b>الحقيقية (R):</b> Q ∪ I</li>
+            </ul>
+            <div class="note">علاقة الاحتواء: N ⊂ W ⊂ Z ⊂ Q ⊂ R</div>
+            <h3>2. النظير الجمعي والضربي</h3>
+            <div class="formula">النظير الجمعي لـ a هو -a، لأن a + (-a) = 0</div>
+            <div class="formula">النظير الضربي لـ a هو 1/a (حيث a≠0)، لأن a × (1/a) = 1</div>
+            <h3>3. خصائص العمليات</h3>
+            <ul>
+              <li><b>الإبدالية:</b> a+b = b+a ، ab = ba</li>
+              <li><b>التجميعية:</b> (a+b)+c = a+(b+c)</li>
+              <li><b>التوزيع:</b> a(b+c) = ab + ac</li>
+              <li><b>الانغلاق:</b> ناتج العملية ينتمي لنفس المجموعة</li>
+            </ul>
+          `,
+          questions: [
+            { q: "ما مجموعة الأعداد التي ينتمي إليها العدد -28؟", options: ["الطبيعية، الكلية، النسبية", "الكلية، الصحيحة", "الصحيحة، النسبية، الحقيقية", "الطبيعية، الصحيحة، الحقيقية"], answer: 2, explanation: "-28 عدد صحيح سالب، ينتمي إلى Z و Q و R." },
+            { q: "ما النظير الجمعي للعدد 3؟", options: ["1", "0", "-3", "3"], answer: 2, explanation: "3 + (-3) = 0." },
+            { q: "ما النظير الضربي للعدد 2/7؟", options: ["-7/2", "-2/7", "7/2", "2/7"], answer: 2, explanation: "(2/7) × (7/2) = 1." },
+            { q: "بسط: 2(x+3) + 5(2x-1)", options: ["9x+1", "12x+2", "12x+11", "12x+1"], answer: 3, explanation: "2x+6+10x-5 = 12x+1." },
+            { q: "أي مما يلي عدد غير نسبي؟", options: ["√11", "1.25", "√49", "-4"], answer: 0, explanation: "√11 لا يمكن تبسيطه إلى عدد صحيح أو كسر." }
+          ]
+        },
+        {
+          id: "l2",
+          title: "العلاقات والدوال",
+          summary: `
+            <h3>1. العلاقة والمجال والمدى</h3>
+            <ul>
+              <li><b>العلاقة:</b> مجموعة من الأزواج المرتبة.</li>
+              <li><b>المجال:</b> مجموعة الإحداثيات السينية (x).</li>
+              <li><b>المدى:</b> مجموعة الإحداثيات الصادية (y).</li>
+              <li><b>الدالة:</b> علاقة يرتبط فيها كل عنصر في المجال بعنصر واحد فقط في المدى.</li>
+            </ul>
+            <div class="note">اختبار الخط الرأسي: إذا قطع الخط الرأسي التمثيل البياني أكثر من مرة، فليس دالة.</div>
+            <h3>2. أنواع الدوال</h3>
+            <ul>
+              <li><b>الثابتة:</b> f(x) = c</li>
+              <li><b>الدرجية:</b> f(x) = [[x]]</li>
+              <li><b>القيمة المطلقة:</b> f(x) = |x|</li>
+              <li><b>المتعددة التعريف:</b> قواعد مختلفة لفترات مختلفة.</li>
+            </ul>
+          `,
+          questions: [
+            { q: "أوجد مدى العلاقة {(-1,5),(-1,3),(-2,3)} ثم حدد هل هي دالة؟", options: ["{3,5}، ليست دالة", "{3,5}، دالة", "{-2,-1}، ليست دالة", "{-2,-2}، دالة"], answer: 0, explanation: "العنصر -1 ارتبط بقيمتين (5 و3)، لذا ليست دالة." },
+            { q: "ما مجال العلاقة y + 3x = 5؟", options: ["الأعداد الحقيقية", "الأعداد الصحيحة", "الأعداد النسبية", "الأعداد الطبيعية"], answer: 0, explanation: "معادلة خطية، المجال R." },
+            { q: "أي مما يلي يمثل دالة متعددة التعريف؟", options: ["دالة ثابتة", "دالة درجية", "دالة القيمة المطلقة", "دالة بقواعد مختلفة لفترات مختلفة"], answer: 3, explanation: "تُعرّف بقواعد مختلفة حسب الفترة." }
+          ]
+        },
+        {
+          id: "l3",
+          title: "المتباينات",
+          summary: `
+            <h3>1. تمثيل المتباينة الخطية</h3>
+            <ul>
+              <li>y > 1: خط متقطع وظل فوقه.</li>
+              <li>y ≥ 1: خط متصل وظل فوقه.</li>
+              <li>الرموز > أو < تعني خطاً متقطعاً، والرموز ≥ أو ≤ تعني خطاً متصلاً.</li>
+            </ul>
+            <h3>2. نظام المتباينات</h3>
+            <ul>
+              <li>منطقة الحل = تقاطع مناطق الحل لكل المتباينات.</li>
+              <li>رؤوس منطقة الحل = نقاط تقاطع المستقيمات الحدودية.</li>
+            </ul>
+            <div class="formula">لإيجاد القيمة العظمى/الصغرى: عوّض كل رأس في دالة الهدف.</div>
+          `,
+          questions: [
+            { q: "التمثيل البياني للمتباينة y > 1 يكون:", options: ["خط متصل وظل فوقه", "خط متقطع وظل فوقه", "خط متصل وظل تحته", "خط متقطع وظل تحته"], answer: 1, explanation: "الرمز > يعني خطاً متقطعاً، والظل فوق y=1." },
+            { q: "أي نقطة تقع في منطقة حل المتباينة x - 2y ≤ 1؟", options: ["(3,0)", "(0,-1)", "(2,1)", "(2,-1)"], answer: 2, explanation: "عوّض (2,1): 2 - 2(1) = 0 ≤ 1 ✓." },
+            { q: "أي المتباينات التالية ممثلة في الشكل المجاور (منحنى V مفتوح للأعلى ومظلل فوقه)؟", options: ["y < |x| - 1", "y > |x| + 1", "y ≤ |x| - 1", "y ≥ |x| + 1"], answer: 3, explanation: "المنطقة فوق منحنى القيمة المطلقة المزاح للأعلى بمقدار 1، والخط متصل." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "c2",
+      title: "الباب الثاني: المصفوفات",
+      desc: "العمليات على المصفوفات، المحددات، والنظير الضربي",
+      lessons: [
+        {
+          id: "l4",
+          title: "المصفوفات والعمليات عليها",
+          summary: `
+            <h3>1. تعريف المصفوفة</h3>
+            <ul>
+              <li><b>الرتبة:</b> عدد الصفوف × عدد الأعمدة.</li>
+              <li><b>العنصر a<sub>ij</sub>:</b> الصف i والعمود j.</li>
+              <li><b>عدد العناصر:</b> الصفوف × الأعمدة.</li>
+            </ul>
+            <h3>2. العمليات</h3>
+            <ul>
+              <li><b>الجمع/الطرح:</b> يجب تساوي الرتبة.</li>
+              <li><b>الضرب بثابت:</b> نضرب كل عنصر في الثابت.</li>
+              <li><b>ضرب المصفوفات:</b> عدد أعمدة الأولى = عدد صفوف الثانية.</li>
+            </ul>
+            <div class="note">ضرب المصفوفات غير إبدالي: AB ≠ BA عموماً.</div>
+          `,
+          questions: [
+            { q: "ما رتبة المصفوفة A = [[2,4],[-1,0],[3,-1]]؟", options: ["2×2", "2×3", "3×2", "3×3"], answer: 2, explanation: "3 صفوف و2 عمود." },
+            { q: "ما قيمة b₂₃ في B = [[3,0,-2],[4,-9,-5]]؟", options: ["-1", "-2", "-9", "-5"], answer: 3, explanation: "الصف الثاني، العمود الثالث = -5." },
+            { q: "ما ناتج 4A حيث A = [[2,4],[-1,0],[3,-1]]؟", options: ["[[8,16],[-4,0],[12,-4]]", "[[-4,-8],[2,0],[-6,2]]", "[[-8,-16],[4,0],[-12,4]]", "غير ممكن"], answer: 0, explanation: "اضرب كل عنصر في 4." },
+            { q: "كم عنصراً في مصفوفة رتبتها 3×4؟", options: ["4", "12", "3", "7"], answer: 1, explanation: "3 × 4 = 12." },
+            { q: "هل ضرب المصفوفات إبدالي؟", options: ["صح", "خطأ"], answer: 1, explanation: "غير إبدالي عموماً." }
+          ]
+        },
+        {
+          id: "l5",
+          title: "المحددات والنظير الضربي",
+          summary: `
+            <h3>1. محددة 2×2</h3>
+            <div class="formula">|A| = ad - bc</div>
+            <h3>2. النظير الضربي</h3>
+            <div class="formula">A⁻¹ = (1/|A|) × [[d,-b],[-c,a]] بشرط |A| ≠ 0</div>
+            <h3>3. مساحة المثلث</h3>
+            <div class="formula">المساحة = ½ |x₁(y₂-y₃) + x₂(y₃-y₁) + x₃(y₁-y₂)|</div>
+            <h3>4. قاعدة كرامر</h3>
+            <ul><li>طريقة لحل نظام معادلات خطية باستخدام المحددات.</li></ul>
+          `,
+          questions: [
+            { q: "ما محددة المصفوفة D = [[-2,4],[-1,6]]؟", options: ["-4", "-8", "8", "-16"], answer: 1, explanation: "|D| = (-2)(6) - (4)(-1) = -8." },
+            { q: "ما النظير الضربي للمصفوفة C = [[1,2],[0,-4]]؟", options: ["[[1,1/2],[0,-1/4]]", "[[-1/4,1/2],[0,1]]", "[[-1,-1/2],[0,1/4]]", "[[1/4,-1/2],[0,1]]"], answer: 0, explanation: "|C|=-4، C⁻¹ = [[1,1/2],[0,-1/4]]." },
+            { q: "مساحة المثلث الذي رؤوسه (3,1),(-4,3),(-2,5) تساوي:", options: ["48", "24", "31", "9"], answer: 3, explanation: "المساحة = 9." },
+            { q: "قاعدة كرامر طريقة لحل نظام معادلات خطية.", options: ["صح", "خطأ"], answer: 0, explanation: "نعم." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "c3",
+      title: "الباب الثالث: كثيرات الحدود ودوالها",
+      desc: "الأعداد المركبة، درجة كثيرة الحدود، المميز، وقاعدة ديكارت",
+      lessons: [
+        {
+          id: "l6",
+          title: "الأعداد المركبة",
+          summary: `
+            <h3>1. العدد التخيلي i</h3>
+            <div class="formula">i² = -1 ، i³ = -i ، i⁴ = 1</div>
+            <ul><li>لتبسيط iⁿ: اقسم n على 4 وانظر للباقي.</li></ul>
+            <h3>2. العمليات</h3>
+            <div class="formula">الجمع: (a+bi)+(c+di) = (a+c)+(b+d)i</div>
+            <div class="formula">الضرب: (a+bi)(c+di) = (ac-bd)+(ad+bc)i</div>
+          `,
+          questions: [
+            { q: "إذا كان i² = -1، فما قيمة i³²؟", options: ["-i", "i", "1", "-1"], answer: 2, explanation: "32 ÷ 4 = 8 والباقي 0 → 1." },
+            { q: "بسط: (6-9i) + (17-12i)", options: ["7-12i", "6-9i", "-11-3i", "23-21i"], answer: 3, explanation: "23 - 21i." },
+            { q: "بسط: (5+2i)(1+3i)", options: ["11+17i", "-1+17i", "-1", "11-17i"], answer: 1, explanation: "5+15i+2i+6i² = -1+17i." }
+          ]
+        },
+        {
+          id: "l7",
+          title: "كثيرات الحدود وتحليلها",
+          summary: `
+            <h3>1. الدرجة</h3>
+            <ul><li>أعلى أس للمتغير.</li></ul>
+            <h3>2. المميز</h3>
+            <div class="formula">Δ = b² - 4ac</div>
+            <ul>
+              <li>Δ > 0: جذران حقيقيان مختلفان.</li>
+              <li>Δ = 0: جذر مكرر.</li>
+              <li>Δ < 0: جذران مركبان.</li>
+            </ul>
+            <h3>3. قاعدة ديكارت</h3>
+            <ul><li>عدد الأصفار الموجبة = عدد تغيرات الإشارة أو أقل بمقدار زوجي.</li></ul>
+            <h3>4. النظرية الأساسية في الجبر</h3>
+            <ul><li>كل كثيرة حدود درجتها > 0 لها جذر واحد على الأقل في المركبة.</li></ul>
+          `,
+          questions: [
+            { q: "ما درجة 2x² - 5x³ + 7x⁴ - 9؟", options: ["3", "-9", "7", "4"], answer: 3, explanation: "أعلى أس = 4." },
+            { q: "ما قيمة مميز المعادلة x² - x - 20 = 0؟", options: ["-4", "5", "81", "7"], answer: 2, explanation: "Δ = 1 + 80 = 81." },
+            { q: "إذا كان x+2 عامل من عوامل x³-3x²-4x+12، فما العوامل الأخرى؟", options: ["x-2, x-3", "x-2, x+3", "x+2, x-3", "x+2, x+3"], answer: 0, explanation: "القسمة تعطي (x-2)(x-3)." },
+            { q: "كل معادلة كثيرة حدود درجتها > 0 لها جذر واحد على الأقل في الأعداد المركبة.", options: ["صح", "خطأ"], answer: 0, explanation: "النظرية الأساسية في الجبر." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "c4",
+      title: "الباب الرابع: العلاقات والدوال العكسية والجذرية",
+      desc: "الدوال العكسية، تركيب الدوال، والدوال الجذرية",
+      lessons: [
+        {
+          id: "l8",
+          title: "الدوال العكسية",
+          summary: `
+            <h3>1. الدالة العكسية</h3>
+            <ul>
+              <li>f⁻¹ تعكس عملية f.</li>
+              <li>لإيجاد f⁻¹: y=f(x) → بدّل x و y → حل لـ y.</li>
+              <li>f⁻¹(f(x)) = x و f(f⁻¹(x)) = x.</li>
+            </ul>
+            <div class="formula">مثال: f(x)=2x-7 → f⁻¹(x)=(x+7)/2</div>
+            <h3>2. تركيب الدوال</h3>
+            <div class="formula">(f ∘ g)(x) = f(g(x))</div>
+          `,
+          questions: [
+            { q: "إذا كانت f(x)=x+5 و g(x)=2x، فأوجد (f+g)(x).", options: ["2x²+5", "2x+10", "x+5", "3x+5"], answer: 3, explanation: "x+5+2x = 3x+5." },
+            { q: "إذا كانت f(x)=x+5 و g(x)=2x، فأوجد (f·g)(x).", options: ["2x²+5", "2x²+10x", "3x²+10x", "2x+10"], answer: 1, explanation: "(x+5)(2x) = 2x²+10x." },
+            { q: "إذا كانت f(x)=(x-3)/5، فما f⁻¹(x)؟", options: ["5/(x-3)", "3x+5", "5x+3", "(x+3)/5"], answer: 2, explanation: "5y=x-3 → x=5y+3." },
+            { q: "أوجد الدالة العكسية لـ f(x)=2x-7.", options: ["x+7/2", "(x+7)/2", "x/2+7", "(x-7)/2"], answer: 1, explanation: "x=(y+7)/2." }
+          ]
+        },
+        {
+          id: "l9",
+          title: "الدوال الجذرية",
+          summary: `
+            <h3>1. المجال</h3>
+            <ul><li>ما تحت الجذر ≥ 0.</li></ul>
+            <div class="formula">f(x)=√(2x-6) → x ≥ 3، المجال [3, ∞)</div>
+            <h3>2. المدى</h3>
+            <div class="formula">f(x)=√(x-3)+5 → f(x) ≥ 5، المدى [5, ∞)</div>
+            <h3>3. تبسيط الجذور</h3>
+            <div class="formula">√75 + √12 = 5√3 + 2√3 = 7√3</div>
+            <h3>4. حل المعادلات الجذرية</h3>
+            <ul><li>ارفع الطرفين للقوة المناسبة ثم تحقق.</li></ul>
+          `,
+          questions: [
+            { q: "ما مجال الدالة f(x)=√(2x-6)؟", options: ["(-∞,∞)", "[0,∞)", "[3,∞)", "(-∞,3]"], answer: 2, explanation: "2x-6 ≥ 0 → x ≥ 3." },
+            { q: "ما مدى الدالة f(x)=√(x-3)+5؟", options: ["{y|y≥-5}", "{y|y≥5}", "{y|y≥0}", "{y|y≥3}"], answer: 1, explanation: "√ ≥ 0 → f(x) ≥ 5." },
+            { q: "بسط: √75 + √12", options: ["7√3", "10√3", "√87", "21"], answer: 0, explanation: "5√3 + 2√3 = 7√3." },
+            { q: "حل المعادلة √(x+1) = 2", options: ["x=5", "x=1", "x=3", "x=-3"], answer: 2, explanation: "x+1=4 → x=3." }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+let state = { view: "home", chapterId: null, lessonId: null, currentQ: 0, score: 0, answered: false };
+
+function render() {
+  const app = document.getElementById("app");
+  if (state.view === "home") renderHome(app);
+  else if (state.view === "chapter") renderChapter(app);
+  else if (state.view === "summary") renderSummary(app);
+  else if (state.view === "test") renderTest(app);
+}
+
+function renderHome(app) {
+  let html = "";
+  data.chapters.forEach(ch => {
+    html += `
+      <div class="chapter-card" onclick="openChapter('${ch.id}')">
+        <h2>${ch.title}</h2>
+        <p>${ch.desc}</p>
+      </div>`;
+  });
+  html += `<p class="author">إعداد: سعود الصيعري</p>`;
+  app.innerHTML = html;
+}
+
+function findChapter(id) { return data.chapters.find(c => c.id === id); }
+function findLesson(id) {
+  for (let ch of data.chapters)
+    for (let l of ch.lessons)
+      if (l.id === id) return l;
+  return null;
+}
+
+function openChapter(id) { state.view = "chapter"; state.chapterId = id; render(); }
+function openSummary(id) { state.view = "summary"; state.lessonId = id; render(); }
+function openTest(id) { state.view = "test"; state.lessonId = id; state.currentQ = 0; state.score = 0; state.answered = false; render(); }
+function goHome() { state.view = "home"; state.chapterId = null; state.lessonId = null; render(); }
+function goChapter() { state.view = "chapter"; state.lessonId = null; render(); }
+
+function renderChapter(app) {
+  const ch = findChapter(state.chapterId);
+  let html = `<button class="btn-back" onclick="goHome()">⬅ العودة للأبواب</button>
+    <div class="card">
+      <h2 style="color:#1e40af;margin-bottom:15px">${ch.title}</h2>`;
+  ch.lessons.forEach(l => {
+    html += `
+      <div class="lesson">
+        <span class="lesson-title">${l.title}</span>
+        <div class="btns">
+          <button class="btn-summary" onclick="openSummary('${l.id}')">📘 شرح الدرس</button>
+          <button class="btn-test" onclick="openTest('${l.id}')">📝 اختبر نفسك</button>
+        </div>
+      </div>`;
+  });
+  html += `<p class="author">إعداد: سعود الصيعري</p></div>`;
+  app.innerHTML = html;
+}
+
+function renderSummary(app) {
+  const lesson = findLesson(state.lessonId);
+  app.innerHTML = `
+    <button class="btn-back" onclick="goChapter()">⬅ العودة للدروس</button>
+    <div class="card">
+      <h2 style="color:#1e40af;margin-bottom:15px">${lesson.title}</h2>
+      <div class="summary-content">${lesson.summary}</div>
+      <div style="text-align:center;margin-top:25px">
+        <button class="btn-test" onclick="openTest('${lesson.id}')">📝 اختبر نفسك الآن</button>
+      </div>
+      <p class="author">إعداد: سعود الصيعري</p>
+    </div>`;
+}
+
+function renderTest(app) {
+  const lesson = findLesson(state.lessonId);
+  const qs = lesson.questions;
+
+  if (state.currentQ >= qs.length) {
+    app.innerHTML = `
+      <button class="btn-back" onclick="goChapter()">⬅ العودة للدروس</button>
+      <div class="card">
+        <h2 style="color:#1e40af;margin-bottom:15px">نتيجة الاختبار: ${lesson.title}</h2>
+        <p class="result">نتيجتك: ${state.score} من ${qs.length}</p>
+        <div style="text-align:center">
+          <button class="btn-retry" onclick="openTest('${lesson.id}')">🔄 إعادة المحاولة</button>
+        </div>
+        <p class="author">إعداد: سعود الصيعري</p>
+      </div>`;
+    return;
+  }
+
+  const q = qs[state.currentQ];
+  let optionsHtml = "";
+  q.options.forEach((opt, i) => {
+    optionsHtml += `<div class="option" id="opt-${i}" onclick="answer(${i})">${opt}</div>`;
+  });
+
+  app.innerHTML = `
+    <button class="btn-back" onclick="goChapter()">⬅ العودة للدروس</button>
+    <div class="card">
+      <h2 style="color:#1e40af;margin-bottom:10px">${lesson.title}</h2>
+      <p class="progress">السؤال ${state.currentQ + 1} من ${qs.length}</p>
+      <div class="question">
+        <p>${q.q}</p>
+        <div class="options">${optionsHtml}</div>
+        <div class="feedback" id="feedback"></div>
